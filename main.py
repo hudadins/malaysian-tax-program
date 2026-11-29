@@ -1,10 +1,4 @@
-"""
-main.py - Malaysian Tax Input Program (YA 2026)
-SQITK 3073 Business Analytics Programming - Individual Project
-"""
-
 import pandas as pd
-
 import functions as fn
 
 MAX_LOGIN_ATTEMPTS = 3
@@ -14,7 +8,6 @@ pd.set_option("display.width", 200)
 
 
 def ask_yes_no(prompt):
-    """Keep asking until the user answers y or n. Returns True for yes."""
     while True:
         answer = input(prompt).strip().lower()
         if answer in ("y", "yes"):
@@ -25,11 +18,6 @@ def ask_yes_no(prompt):
 
 
 def register_flow():
-    """
-    Register a new user (User ID + 12-digit IC).
-    Returns the User ID if registration succeeds (the user then goes
-    straight to the tax menu), otherwise None.
-    """
     print("\n--- REGISTER ---")
     user_id = input("Choose a User ID: ").strip()
     ic_number = input("Enter 12-digit IC number (no dashes): ").strip()
@@ -43,7 +31,6 @@ def register_flow():
 
 
 def login_flow():
-    """Login with a limited number of attempts. Returns User ID or None."""
     print("\n--- LOGIN ---")
     for attempt in range(1, MAX_LOGIN_ATTEMPTS + 1):
         user_id = input("User ID: ").strip()
@@ -59,7 +46,6 @@ def login_flow():
 
 
 def show_data_stages(record_list, record, list_of_dicts, df):
-    """Print each stage of the list -> dict -> list of dicts -> DataFrame chain."""
     print("\n--- DATA PROCESSING SEQUENCE ---")
     print("STEP 1  List:")
     print("  ", record_list)
@@ -72,7 +58,6 @@ def show_data_stages(record_list, record, list_of_dicts, df):
 
 
 def calculation_flow(user_id):
-    """Ask for income and relief, calculate, show, and optionally save."""
     print("\n--- NEW TAX CALCULATION (YA {}) ---".format(fn.YEAR_OF_ASSESSMENT))
     annual_income = fn.get_valid_number("Annual income (RM): ")
     total_relief = fn.get_valid_number(
@@ -99,13 +84,11 @@ def calculation_flow(user_id):
 
 
 def view_records_flow(user_id):
-    """Retrieve and display this user's saved records from the CSV."""
     print(f"\n--- SAVED RECORDS FOR {user_id} ---")
     fn.display_records(fn.get_user_records(user_id))
 
 
 def test_cases_flow():
-    """Calculate T01-T05, save them, then retrieve and display from the CSV."""
     print("\n--- TAX CALCULATION TEST CASES (T01-T05) ---")
     records = fn.run_test_cases()
     print(fn.records_to_dataframe(records).to_string(index=False))
@@ -135,7 +118,6 @@ def display_tax_relief_guide():
 
 
 def user_menu(user_id):
-    """Menu shown only after successful login."""
     display_tax_relief_guide()
     while True:
         print(f"\n===== TAX MENU (logged in as {user_id}) =====")
@@ -158,7 +140,6 @@ def user_menu(user_id):
 
 
 def main():
-    """Main menu: register or login (then tax menu; logout exits), or exit."""
     print("=" * 44)
     print("  MALAYSIAN TAX INPUT PROGRAM (YA 2026)")
     print("=" * 44)
@@ -170,15 +151,15 @@ def main():
         choice = input("Choose an option (1-3): ").strip()
         if choice == "1":
             user_id = register_flow()
-            if user_id:                 # registered successfully -> tax menu
+            if user_id:                
                 user_menu(user_id)
-                print("Goodbye.")       # logout from the tax menu ends the program
+                print("Goodbye.")       
                 break
         elif choice == "2":
             user_id = login_flow()
             if user_id:
                 user_menu(user_id)
-                print("Goodbye.")       # logout from the tax menu ends the program
+                print("Goodbye.")      
                 break
         elif choice == "3":
             print("Goodbye.")
